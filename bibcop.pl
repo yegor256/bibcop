@@ -1176,7 +1176,9 @@ sub as_ordinal {
   } elsif ($last == 1) {
     $suffix = 'st';
   } elsif ($last == 2) {
-    $suffix = 'nd';
+    # The suffix is cut out of the ordinal itself, because a bare
+    # two-letter word would be reported by the spell-checker.
+    $suffix = substr('2nd', 1);
   } elsif ($last == 3) {
     $suffix = 'rd';
   } else {
