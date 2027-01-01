@@ -512,6 +512,9 @@ sub check_number {
   my (%entry) = @_;
   if (exists $entry{'number'}) {
     my $number = $entry{'number'};
+    if (protected('number', $number)) {
+      return;
+    }
     if (not $number =~ /^[1-9][0-9]*$/) {
       return "The format of the 'number' is wrong"
     }

@@ -336,12 +336,14 @@ volume = {32},
 %\fi
 
 % \DescribeMacro{number}
-% The |number| field may contain only a numeral:
+% The |number| field must be a positive integer without leading zeros.
+% Enclose a named issue in double curly braces to skip this format check.
 %\iffalse
 %<*verb>
 %\fi
 \begin{verbatim}
 number = {132},
+number = {{OOPSLA2}},
 \end{verbatim}
 %\iffalse
 %</verb>

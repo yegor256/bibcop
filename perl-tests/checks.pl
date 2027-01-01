@@ -155,6 +155,13 @@ check_fails($f, ('month' => '100'));
 check_passes($f, ('month' => '1'));
 check_passes($f, ('month' => '12'));
 
+$f = 'check_number';
+check_passes($f, ('number' => '{OOPSLA2}'));
+check_passes($f, ('number' => '132'));
+check_fails($f, ('number' => 'OOPSLA2'));
+check_fails($f, ('number' => '{OOPSLA}{2}'));
+check_fails($f, ('number' => '0132'));
+
 $f = 'check_pages';
 check_fails($f, ('pages' => '1a'));
 check_fails($f, ('pages' => '40A'));
