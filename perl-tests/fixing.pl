@@ -82,6 +82,7 @@ fixes('month', '02', '2');
 fixes('month', 'January', '1');
 fixes('month', 'Dec', '12');
 fixes('month', '9', '9');
+fixes('month', '10', '10');
 fixes('month', 'mar', '3');
 fixes('month', 'march', '3');
 fixes('month', 'March', '3');

@@ -699,7 +699,7 @@ sub fix_month {
     '12' => 'dec|december',
   );
   $value =~ s/^(0| )+//g;
-  $value =~ s/(0| )+$//g;
+  $value =~ s/ +$//;
   while(my($v, $re) = each %months) {
     if ($value =~ qr/$re/i) {
       $value = $v;
