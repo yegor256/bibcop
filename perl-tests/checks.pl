@@ -192,6 +192,27 @@ check_fails($f, ('title' => 'Story & Story'));
 check_passes($f, ('title' => 'Story \& Story'));
 check_passes($f, ('title' => 'Story {&} Story'));
 
+$f = 'check_booktitle_of_inproceedings';
+check_fails($f, (':type' => 'inproceedings', 'booktitle' => '{Proceedings of the 32md Conference}'));
+check_fails($f, (':type' => 'inproceedings', 'booktitle' => '{Proceedings of the 21th Conference}'));
+check_fails($f, (':type' => 'inproceedings', 'booktitle' => '{Proceedings of the 3nd Conference}'));
+check_fails($f, (':type' => 'inproceedings', 'booktitle' => '{Proceedings of the 11st Conference}'));
+check_fails($f, (':type' => 'inproceedings', 'booktitle' => '{Proceedings of the 12nd Conference}'));
+check_passes($f, (':type' => 'inproceedings', 'booktitle' => '{Proceedings of the 1st Conference}'));
+check_passes($f, (':type' => 'inproceedings', 'booktitle' => '{Proceedings of the 2nd Conference}'));
+check_passes($f, (':type' => 'inproceedings', 'booktitle' => '{Proceedings of the 3rd Conference}'));
+check_passes($f, (':type' => 'inproceedings', 'booktitle' => '{Proceedings of the 4th Conference}'));
+check_passes($f, (':type' => 'inproceedings', 'booktitle' => '{Proceedings of the 11th Conference}'));
+check_passes($f, (':type' => 'inproceedings', 'booktitle' => '{Proceedings of the 12th Conference}'));
+check_passes($f, (':type' => 'inproceedings', 'booktitle' => '{Proceedings of the 13th Conference}'));
+check_passes($f, (':type' => 'inproceedings', 'booktitle' => '{Proceedings of the 21st Conference}'));
+check_passes($f, (':type' => 'inproceedings', 'booktitle' => '{Proceedings of the 22nd Conference}'));
+check_passes($f, (':type' => 'inproceedings', 'booktitle' => '{Proceedings of the 23rd Conference}'));
+check_passes($f, (':type' => 'inproceedings', 'booktitle' => '{Proceedings of the 111th Conference}'));
+check_passes($f, (':type' => 'inproceedings', 'booktitle' => '{Proceedings of the 3D Conference}'));
+check_passes($f, (':type' => 'inproceedings', 'booktitle' => '{Proceedings of the Conference on Programming Languages}'));
+check_passes($f, (':type' => 'article', 'booktitle' => '{Proceedings of the 32md Conference}'));
+
 $f = 'check_org_in_booktitle';
 check_fails($f, ('booktitle' => '{Proceedings of the ACM Symposium on Whatever}'));
 check_fails($f, ('booktitle' => '{Proceedings of the IEEE International Conference}'));

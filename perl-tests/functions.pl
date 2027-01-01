@@ -21,6 +21,25 @@ assert_eq(join('|', only_words(q(Annales {de} {Soci{\'e}t{\'e}} Scientifique))),
 assert_eq(join('|', only_words('The {ACM}-ISCOPE Conference')), 'The|{ACM}|-|ISCOPE|Conference');
 assert_eq(join('|', only_words('No spaces around the---triple dash')), 'No|spaces|around|the|---|triple|dash');
 
+assert_eq(as_ordinal(1), '1st');
+assert_eq(as_ordinal(2), '2nd');
+assert_eq(as_ordinal(3), '3rd');
+assert_eq(as_ordinal(4), '4th');
+assert_eq(as_ordinal(10), '10th');
+assert_eq(as_ordinal(11), '11th');
+assert_eq(as_ordinal(12), '12th');
+assert_eq(as_ordinal(13), '13th');
+assert_eq(as_ordinal(21), '21st');
+assert_eq(as_ordinal(22), '22nd');
+assert_eq(as_ordinal(23), '23rd');
+assert_eq(as_ordinal(101), '101st');
+assert_eq(as_ordinal(111), '111th');
+assert_eq(as_ordinal(112), '112th');
+assert_eq(as_ordinal(113), '113th');
+assert_eq(as_position(1), 'the 1st');
+assert_eq(as_position(11), 'the 11th');
+assert_eq(as_position(21), 'the 21st');
+
 assert_eq(strip_outer_braces('{Alpha}'), 'Alpha');
 assert_eq(strip_outer_braces('{Alpha {Beta} Gamma}'), 'Alpha {Beta} Gamma');
 assert_eq(strip_outer_braces('{Alpha} and {Beta}'), '{Alpha} and {Beta}');
