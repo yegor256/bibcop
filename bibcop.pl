@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2022-2026 Yegor Bugayenko
 # SPDX-License-Identifier: MIT
 
-# 2026-11-27 02.52.29
+# 2027-01-01 07.05.17
 package bibcop;
 
 use warnings;
@@ -429,6 +429,15 @@ sub check_booktitle_of_inproceedings {
       my @words = only_words($entry{'booktitle'});
       if (lc($words[0]) ne 'proceedings' or lc($words[1]) ne 'of' or lc($words[2]) ne 'the') {
         return "The booktitle must start with 'Proceedings of the ...'"
+      }
+      # The ordinal that almost always follows "Proceedings of the" must be
+      # spelled correctly, like "32nd" and not "32md". Words with an upper-case
+      # suffix, like "3D", are not ordinals and are left alone.
+      if (@words > 3 and $words[3] =~ /^([0-9]+)([a-z]+)$/) {
+        my $expected = as_ordinal($1 + 0);
+        if ($words[3] ne $expected) {
+          return "The ordinal '$words[3]' in the 'booktitle' must be '$expected'"
+        }
       }
     }
   }
@@ -1155,20 +1164,31 @@ sub clean_tex {
   return $tex;
 }
 
+# Turn a number into its ordinal, like 1 -> 1st, 2 -> 2nd, 3 -> 3rd,
+# 4 -> 4th, 11 -> 11th, 21 -> 21st, and so on.
+sub as_ordinal {
+  my ($i) = @_;
+  my $last = $i % 10;
+  my $tail = $i % 100;
+  my $suffix;
+  if ($tail >= 11 and $tail <= 13) {
+    $suffix = 'th';
+  } elsif ($last == 1) {
+    $suffix = 'st';
+  } elsif ($last == 2) {
+    $suffix = 'nd';
+  } elsif ($last == 3) {
+    $suffix = 'rd';
+  } else {
+    $suffix = 'th';
+  }
+  return $i . $suffix;
+}
+
 # Turn a number into a position, like 1 -> 1st, 2 -> 2nd, 3 -> 3rd, 4 -> 4th, and so on.
 sub as_position {
   my ($i) = @_;
-  my $txt;
-  if ($i == 1) {
-    $txt = '1st';
-  } elsif ($i == 2) {
-    $txt = '2nd';
-  } elsif ($i == 3) {
-    $txt = '3rd';
-  } else {
-    $txt = "${i}th";
-  }
-  return "the $txt";
+  return 'the ' . as_ordinal($i);
 }
 
 # Take a bibentry and print all its tags as a comma-separated string.
@@ -1268,7 +1288,7 @@ if (@ARGV+0 eq 0 or exists $args{'--help'} or exists $args{'-?'}) {
     "      --latex     Report errors in LaTeX format using the \\PackageWarningNoLine command\n\n" .
     "If any issues, please, report to GitHub: https://github.com/yegor256/bibcop");
 } elsif (exists $args{'--version'} or exists $args{'-v'}) {
-  info('02.52.29 2026-11-27');
+  info('07.05.17 2027-01-01');
 } else {
   my ($file) = grep { not($_ =~ /^-.*$/) } @ARGV;
   if (not $file) {
