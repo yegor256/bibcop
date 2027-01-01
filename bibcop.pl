@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2022-2026 Yegor Bugayenko
 # SPDX-License-Identifier: MIT
 
-# 2027-01-01 07.05.38
+# 2027-01-01 07.07.02
 package bibcop;
 
 use warnings;
@@ -521,6 +521,9 @@ sub check_number {
   my (%entry) = @_;
   if (exists $entry{'number'}) {
     my $number = $entry{'number'};
+    if (protected('number', $number)) {
+      return;
+    }
     if (not $number =~ /^[1-9][0-9]*$/) {
       return "The format of the 'number' is wrong"
     }
@@ -1288,7 +1291,7 @@ if (@ARGV+0 eq 0 or exists $args{'--help'} or exists $args{'-?'}) {
     "      --latex     Report errors in LaTeX format using the \\PackageWarningNoLine command\n\n" .
     "If any issues, please, report to GitHub: https://github.com/yegor256/bibcop");
 } elsif (exists $args{'--version'} or exists $args{'-v'}) {
-  info('07.05.38 2027-01-01');
+  info('07.07.02 2027-01-01');
 } else {
   my ($file) = grep { not($_ =~ /^-.*$/) } @ARGV;
   if (not $file) {
