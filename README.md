@@ -75,7 +75,7 @@ If you use [pre-commit], simply add this to your config:
 
 ```yaml
 -   repo: https://github.com/yegor256/bibcop
-    rev: 0.0.37
+    rev: 0.0.39
     hooks:
     -   id: bibcop
         args: []
